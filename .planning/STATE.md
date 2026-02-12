@@ -2,18 +2,31 @@
 
 ## Current Position
 - **Phase:** 2 - Optional Enhancements (Polish + Convenience)
-- **Plan:** 1 - Search / Filter
-- **Status:** Plan 1 Complete
+- **Plan:** 2 - Theme Toggle
+- **Status:** Plan 2 Complete
 
 ## Progress
 
 | Phase | Status | Completion |
 |---|---|---:|
 | Phase 1: Static Dashboard MVP (Primer + GitHub Pages) | Complete | 100% |
-| Phase 2: Optional Enhancements (Polish + Convenience) | In Progress - Plan 1 Complete | 33% |
+| Phase 2: Optional Enhancements (Polish + Convenience) | In Progress - Plans 1 & 2 Complete | 67% |
 | Phase 3: Optional Repo Automation (Deferred) | Not started | 0% |
 
 ## Recent Completion
+
+### Phase 2, Plan 2 ✓
+- **Tasks Completed:** 3/3
+- **Commits:** d624392, 005f001, 8ba1a1e
+- **Features Added:**
+  - 3-state theme toggle (Auto/Light/Dark) in header
+  - Primer CSS theming with data-color-mode attributes
+  - localStorage persistence with best-effort error handling
+  - Inline script to prevent flash on load (FOUC prevention)
+- **Files Modified:**
+  - index.html (theme control UI, inline script)
+  - assets/app.js (theme module with persistence)
+- **Status:** Theme toggle working reliably; persists preference; no console errors when storage blocked
 
 ### Phase 2, Plan 1 ✓
 - **Tasks Completed:** 3/3
