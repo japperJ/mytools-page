@@ -2,18 +2,34 @@
 
 ## Current Position
 - **Phase:** 2 - Optional Enhancements (Polish + Convenience)
-- **Plan:** 2 - Theme Toggle
-- **Status:** Plan 2 Complete
+- **Plan:** 3 - Icons
+- **Status:** Plan 3 Complete - Phase 2 Complete
 
 ## Progress
 
 | Phase | Status | Completion |
 |---|---|---:|
 | Phase 1: Static Dashboard MVP (Primer + GitHub Pages) | Complete | 100% |
-| Phase 2: Optional Enhancements (Polish + Convenience) | In Progress - Plans 1 & 2 Complete | 67% |
+| Phase 2: Optional Enhancements (Polish + Convenience) | Complete ✓ | 100% |
 | Phase 3: Optional Repo Automation (Deferred) | Not started | 0% |
 
 ## Recent Completion
+
+### Phase 2, Plan 3 ✓
+- **Tasks Completed:** 3/3
+- **Commits:** 327dac1, ec84f6d
+- **Features Added:**
+  - Local SVG icon sprite with Octicons-style icons
+  - Decorative icons in section headings (repo, tools)
+  - External link icons on card titles
+  - Theme-adaptive icon colors via currentColor
+  - Accessible icon implementation (aria-hidden for decorative icons)
+- **Files Created:**
+  - assets/icons.svg (local sprite with 3 icons)
+- **Files Modified:**
+  - assets/app.js (createIcon helper, addSectionIcons function)
+  - assets/styles.css (icon alignment and styling)
+- **Status:** Icons rendering correctly; theme-adaptive; accessibility preserved; zero maintenance burden
 
 ### Phase 2, Plan 2 ✓
 - **Tasks Completed:** 3/3
@@ -55,7 +71,12 @@
 
 ## Next Steps
 
-Phase 2, Plan 2 is next (Theme Toggle):
-- Implement dark/light theme toggle
-- Persist theme preference
-- Follow Primer theming conventions
+Phase 2 is complete. Phase 3 (Optional Repo Automation) is deferred per ROADMAP.
+
+All planned enhancements for static dashboard are implemented:
+- ✓ Static dashboard with card grid (Phase 1)
+- ✓ Search functionality (Phase 2, Plan 1)
+- ✓ Theme toggle (Phase 2, Plan 2)
+- ✓ Icon polish (Phase 2, Plan 3)
+
+The dashboard is ready for deployment to GitHub Pages or further customization.
