@@ -4,6 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Tools & Projects Dashboard</title>
+    
+    <!-- Inline theme script - runs before CSS to prevent flash -->
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('mytools.themeMode');
+                var mode = (saved === 'light' || saved === 'dark' || saved === 'auto') ? saved : 'auto';
+                var html = document.documentElement;
+                
+                if (mode === 'light') {
+                    html.setAttribute('data-color-mode', 'light');
+                    html.setAttribute('data-light-theme', 'light');
+                } else if (mode === 'dark') {
+                    html.setAttribute('data-color-mode', 'dark');
+                    html.setAttribute('data-dark-theme', 'dark_dimmed');
+                } else {
+                    html.setAttribute('data-color-mode', 'auto');
+                    html.setAttribute('data-light-theme', 'light');
+                    html.setAttribute('data-dark-theme', 'dark_dimmed');
+                }
+            } catch (e) {
+                // Storage unavailable - will use default theme
+            }
+        })();
+    </script>
+    
     <link rel="stylesheet" href="assets/primer.css">
     <link rel="stylesheet" href="assets/styles.css">
 </head>
