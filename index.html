@@ -9,9 +9,19 @@
 </head>
 <body>
     <header class="p-4 border-bottom">
-        <div class="container-lg">
-            <h1 class="h1">My Tools & Projects</h1>
-            <p class="f4 color-fg-muted">A curated collection of my GitHub repositories and preferred development tools</p>
+        <div class="container-lg d-flex flex-justify-between flex-items-start">
+            <div>
+                <h1 class="h1">My Tools & Projects</h1>
+                <p class="f4 color-fg-muted">A curated collection of my GitHub repositories and preferred development tools</p>
+            </div>
+            <div class="mt-1">
+                <label for="theme-select" class="d-block f6 mb-1">Theme</label>
+                <select id="theme-select" class="form-select" aria-label="Choose color theme">
+                    <option value="auto">Auto</option>
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                </select>
+            </div>
         </div>
     </header>
 
