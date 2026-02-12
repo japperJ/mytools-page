@@ -7,6 +7,15 @@
     margin-right: auto;
 }
 
+/* Search UI */
+#search-input {
+    max-width: 600px;
+}
+
+#search-results-summary {
+    min-height: 1.5em;
+}
+
 /* Card grid layout - responsive, GitHub-like cards */
 #repos-grid,
 #tools-grid {

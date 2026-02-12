@@ -16,6 +16,22 @@
     </header>
 
     <main class="container-lg p-4">
+        <!-- Search Control -->
+        <search class="mb-4">
+            <label for="search-input" class="d-block h3 mb-2">Search</label>
+            <div class="d-flex flex-items-center">
+                <input 
+                    type="search" 
+                    id="search-input" 
+                    class="form-control flex-auto mr-2"
+                    placeholder="Filter repos and tools..."
+                    autocomplete="off"
+                />
+                <button type="button" id="clear-search" class="btn" aria-label="Clear search">Clear</button>
+            </div>
+            <div id="search-results-summary" class="f6 color-fg-muted mt-2" aria-live="polite" aria-atomic="true"></div>
+        </search>
+
         <!-- My GitHub Repos Section -->
         <section class="mb-6">
             <h2 class="h2 mb-3">My GitHub Repos</h2>
