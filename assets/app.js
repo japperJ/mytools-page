@@ -1,5 +1,27 @@
 // Card grid renderer - populates dashboard from data.js
 
+// Global state
+let allRepos = [];
+let allTools = [];
+let debounceTimer = null;
+
+/**
+ * Precomputes searchable text for an item (lowercase, for efficient filtering)
+ * @param {Object} item - Card data with title, description
+ * @returns {Object} - Item with added searchText property
+ */
+function enrichItemWithSearchText(item) {
+  const searchableFields = [
+    item.title || '',
+    item.description || ''
+  ].join(' ');
+  
+  return {
+    ...item,
+    searchText: searchableFields.toLowerCase()
+  };
+}
+
 /**
  * Creates a card element using Primer-styled markup
  * @param {Object} item - Card data with title, description, href
@@ -40,6 +62,116 @@ function normalizeUrl(url) {
   }
   
   return url;
+}
+
+/**
+ * Normalizes and tokenizes a search query
+ * @param {string} query - Raw search query
+ * @returns {Array} - Array of normalized search tokens
+ */
+function tokenizeQuery(query) {
+  if (!query || typeof query !== 'string') return [];
+  
+  // Normalize: lowercase, trim, collapse whitespace
+  const normalized = query.toLowerCase().trim().replace(/\s+/g, ' ');
+  
+  // Split into tokens
+  return normalized ? normalized.split(' ') : [];
+}
+
+/**
+ * Filters items based on search tokens (AND semantics)
+ * @param {Array} items - Items to filter
+ * @param {Array} tokens - Search tokens
+ * @returns {Array} - Filtered items
+ */
+function filterItems(items, tokens) {
+  if (!tokens || tokens.length === 0) return items;
+  
+  return items.filter(item => {
+    // All tokens must be found in searchText
+    return tokens.every(token => item.searchText.includes(token));
+  });
+}
+
+/**
+ * Updates the search results summary
+ * @param {number} repoCount - Number of visible repos
+ * @param {number} toolCount - Number of visible tools
+ */
+function updateResultsSummary(repoCount, toolCount) {
+  const summary = document.getElementById('search-results-summary');
+  if (!summary) return;
+  
+  const totalCount = repoCount + toolCount;
+  
+  if (totalCount === 0) {
+    summary.textContent = 'No matching items found.';
+  } else {
+    summary.textContent = `Showing ${repoCount} repo${repoCount !== 1 ? 's' : ''}, ${toolCount} tool${toolCount !== 1 ? 's' : ''}.`;
+  }
+}
+
+/**
+ * Handles search input and filters both grids
+ * @param {string} query - Search query
+ */
+function handleSearch(query) {
+  const tokens = tokenizeQuery(query);
+  
+  // Filter both collections
+  const filteredRepos = filterItems(allRepos, tokens);
+  const filteredTools = filterItems(allTools, tokens);
+  
+  // Re-render grids with filtered data
+  renderCards(filteredRepos, 'repos-grid');
+  renderCards(filteredTools, 'tools-grid');
+  
+  // Update result counts
+  updateResultsSummary(filteredRepos.length, filteredTools.length);
+}
+
+/**
+ * Debounced search handler to avoid excessive re-rendering
+ * @param {string} query - Search query
+ */
+function debouncedSearch(query) {
+  // Clear existing timer
+  if (debounceTimer) {
+    clearTimeout(debounceTimer);
+  }
+  
+  // Set new timer (150ms debounce)
+  debounceTimer = setTimeout(() => {
+    handleSearch(query);
+  }, 150);
+}
+
+/**
+ * Initializes search control event listeners
+ */
+function initSearchControl() {
+  const searchInput = document.getElementById('search-input');
+  const clearButton = document.getElementById('clear-search');
+  
+  if (!searchInput) {
+    console.error('Search input not found');
+    return;
+  }
+  
+  // Handle input events with debounce
+  searchInput.addEventListener('input', (e) => {
+    debouncedSearch(e.target.value);
+  });
+  
+  // Handle clear button
+  if (clearButton) {
+    clearButton.addEventListener('click', () => {
+      searchInput.value = '';
+      handleSearch(''); // Immediately show all results
+      searchInput.focus();
+    });
+  }
 }
 
 /**
@@ -86,9 +218,19 @@ function initDashboard() {
 
   const data = window.dashboardData;
 
+  // Precompute searchable text for all items
+  allRepos = (data.repos || []).map(enrichItemWithSearchText);
+  allTools = (data.tools || []).map(enrichItemWithSearchText);
+
   // Render repos and tools
-  renderCards(data.repos, 'repos-grid');
-  renderCards(data.tools, 'tools-grid');
+  renderCards(allRepos, 'repos-grid');
+  renderCards(allTools, 'tools-grid');
+  
+  // Initialize search control
+  initSearchControl();
+  
+  // Show initial result counts
+  updateResultsSummary(allRepos.length, allTools.length);
 }
 
 // Wait for DOM to be ready before initializing
