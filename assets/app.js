@@ -114,6 +114,34 @@ function enrichItemWithSearchText(item) {
 }
 
 /**
+ * Creates an SVG icon element from the local sprite
+ * @param {string} iconId - Icon symbol ID (e.g., 'repo', 'tools', 'link-external')
+ * @param {string} ariaLabel - Optional accessible label (omit for decorative icons)
+ * @returns {SVGElement} - SVG icon element
+ */
+function createIcon(iconId, ariaLabel = null) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', '16');
+  svg.setAttribute('height', '16');
+  svg.setAttribute('viewBox', '0 0 16 16');
+  svg.setAttribute('fill', 'currentColor');
+  
+  // Decorative icons are hidden from assistive tech
+  if (!ariaLabel) {
+    svg.setAttribute('aria-hidden', 'true');
+  } else {
+    svg.setAttribute('aria-label', ariaLabel);
+    svg.setAttribute('role', 'img');
+  }
+  
+  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  use.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', `assets/icons.svg#icon-${iconId}`);
+  
+  svg.appendChild(use);
+  return svg;
+}
+
+/**
  * Creates a card element using Primer-styled markup
  * @param {Object} item - Card data with title, description, href
  * @returns {HTMLElement} - Card element
@@ -128,6 +156,11 @@ function createCard(item) {
   const title = document.createElement('div');
   title.className = 'card-title';
   title.textContent = item.title || 'Untitled';
+  
+  // Add decorative external link icon
+  const externalIcon = createIcon('link-external');
+  externalIcon.className = 'card-icon-external';
+  title.appendChild(externalIcon);
 
   const description = document.createElement('div');
   description.className = 'card-description';
@@ -298,6 +331,24 @@ function renderCards(items, containerId) {
 }
 
 /**
+ * Adds decorative icons to section headings
+ */
+function addSectionIcons() {
+  const reposHeading = document.querySelector('section:first-of-type h2');
+  const toolsHeading = document.querySelector('section:last-of-type h2');
+  
+  if (reposHeading) {
+    reposHeading.className = 'h2 mb-3 section-heading';
+    reposHeading.prepend(createIcon('repo'));
+  }
+  
+  if (toolsHeading) {
+    toolsHeading.className = 'h2 mb-3 section-heading';
+    toolsHeading.prepend(createIcon('tools'));
+  }
+}
+
+/**
  * Initialize the dashboard once DOM is ready
  */
 function initDashboard() {
@@ -322,6 +373,9 @@ function initDashboard() {
   
   // Initialize theme control
   initThemeControl();
+  
+  // Add decorative icons to section headings
+  addSectionIcons();
   
   // Show initial result counts
   updateResultsSummary(allRepos.length, allTools.length);

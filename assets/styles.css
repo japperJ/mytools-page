@@ -7,6 +7,24 @@
     margin-right: auto;
 }
 
+/* Icon styling */
+.section-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-heading svg {
+    flex-shrink: 0;
+    color: var(--fgColor-muted, var(--color-fg-muted));
+}
+
+.card-icon-external {
+    margin-left: 4px;
+    opacity: 0.6;
+    vertical-align: text-top;
+}
+
 /* Search UI */
 #search-input {
     max-width: 600px;
@@ -50,6 +68,8 @@
     color: var(--fgColor-accent, var(--color-accent-fg));
     margin-bottom: 8px;
     line-height: 1.25;
+    display: inline-flex;
+    align-items: center;
 }
 
 .card-description {
