@@ -1,5 +1,96 @@
 // Card grid renderer - populates dashboard from data.js
 
+// ============================================================================
+// Theme Module - Primer CSS color modes with localStorage persistence
+// ============================================================================
+
+/**
+ * Loads theme preference from localStorage with best-effort error handling
+ * @returns {string} - Theme mode: 'auto', 'light', or 'dark' (defaults to 'auto')
+ */
+function loadThemePreference() {
+  try {
+    const stored = localStorage.getItem('mytools.themeMode');
+    if (stored === 'light' || stored === 'dark' || stored === 'auto') {
+      return stored;
+    }
+  } catch (e) {
+    // localStorage unavailable (file:// protocol, privacy settings, etc.)
+    console.warn('Theme preference could not be loaded:', e.message);
+  }
+  return 'auto'; // Default fallback
+}
+
+/**
+ * Saves theme preference to localStorage with best-effort error handling
+ * @param {string} mode - Theme mode to save
+ */
+function saveThemePreference(mode) {
+  try {
+    localStorage.setItem('mytools.themeMode', mode);
+  } catch (e) {
+    // localStorage unavailable - fail silently, theme still works for session
+    console.warn('Theme preference could not be saved:', e.message);
+  }
+}
+
+/**
+ * Applies theme to the document by setting Primer CSS data attributes
+ * @param {string} mode - Theme mode: 'auto', 'light', or 'dark'
+ */
+function applyTheme(mode) {
+  const html = document.documentElement;
+  
+  switch (mode) {
+    case 'light':
+      html.setAttribute('data-color-mode', 'light');
+      html.setAttribute('data-light-theme', 'light');
+      html.removeAttribute('data-dark-theme');
+      break;
+    
+    case 'dark':
+      html.setAttribute('data-color-mode', 'dark');
+      html.setAttribute('data-dark-theme', 'dark_dimmed');
+      html.removeAttribute('data-light-theme');
+      break;
+    
+    case 'auto':
+    default:
+      html.setAttribute('data-color-mode', 'auto');
+      html.setAttribute('data-light-theme', 'light');
+      html.setAttribute('data-dark-theme', 'dark_dimmed');
+      break;
+  }
+}
+
+/**
+ * Initializes theme control and applies saved preference
+ */
+function initThemeControl() {
+  const themeSelect = document.getElementById('theme-select');
+  
+  if (!themeSelect) {
+    console.error('Theme select control not found');
+    return;
+  }
+  
+  // Load and apply saved preference
+  const savedMode = loadThemePreference();
+  themeSelect.value = savedMode;
+  applyTheme(savedMode);
+  
+  // Wire up change handler
+  themeSelect.addEventListener('change', (e) => {
+    const mode = e.target.value;
+    applyTheme(mode);
+    saveThemePreference(mode);
+  });
+}
+
+// ============================================================================
+// Search & Filter Module
+// ============================================================================
+
 // Global state
 let allRepos = [];
 let allTools = [];
@@ -228,6 +319,9 @@ function initDashboard() {
   
   // Initialize search control
   initSearchControl();
+  
+  // Initialize theme control
+  initThemeControl();
   
   // Show initial result counts
   updateResultsSummary(allRepos.length, allTools.length);
