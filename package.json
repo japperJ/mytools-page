@@ -1,0 +1,19 @@
+{
+  "name": "mytools-page",
+  "version": "1.0.0",
+  "description": "A lightweight static dashboard for organizing tools and resources using GitHub Primer design system.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mode": "auto",
+  "selectorValue": "auto",
+  "selectorDisplayText": "Auto",
+  "htmlAttributes": {
+    "data-color-mode": "auto",
+    "data-light-theme": "light",
+    "data-dark-theme": "dark_dimmed"
+  },
+  "computedBackgroundColor": "rgb(255, 255, 255)",
+  "expectedColorMode": "auto",
+  "matchesExpected": true
+}

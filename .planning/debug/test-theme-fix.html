@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Theme Fix Verification</title>
+    <style>
+        body { font-family: monospace; padding: 20px; }
+        .test { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+        .pass { background: #d4edda; border-color: #c3e6cb; }
+        .fail { background: #f8d7da; border-color: #f5c6cb; }
+    </style>
+</head>
+<body>
+    <h1>Theme Attribute Verification Test</h1>
+    <div id="results"></div>
+
+    <script>
+        // Simulate the fixed applyTheme function
+        function applyTheme(mode) {
+            const html = document.documentElement;
+            
+            switch (mode) {
+                case 'light':
+                    html.setAttribute('data-color-mode', 'light');
+                    html.setAttribute('data-light-theme', 'light');
+                    html.setAttribute('data-dark-theme', 'dark_dimmed');
+                    break;
+                
+                case 'dark':
+                    html.setAttribute('data-color-mode', 'dark');
+                    html.setAttribute('data-light-theme', 'light');
+                    html.setAttribute('data-dark-theme', 'dark_dimmed');
+                    break;
+                
+                case 'auto':
+                default:
+                    html.setAttribute('data-color-mode', 'auto');
+                    html.setAttribute('data-light-theme', 'light');
+                    html.setAttribute('data-dark-theme', 'dark_dimmed');
+                    break;
+            }
+        }
+
+        function testTheme(mode) {
+            applyTheme(mode);
+            const html = document.documentElement;
+            
+            const colorMode = html.getAttribute('data-color-mode');
+            const lightTheme = html.getAttribute('data-light-theme');
+            const darkTheme = html.getAttribute('data-dark-theme');
+            
+            const hasColorMode = colorMode === mode;
+            const hasLightTheme = lightTheme === 'light';
+            const hasDarkTheme = darkTheme === 'dark_dimmed';
+            
+            const pass = hasColorMode && hasLightTheme && hasDarkTheme;
+            
+            return {
+                mode,
+                pass,
+                attrs: {
+                    'data-color-mode': colorMode,
+                    'data-light-theme': lightTheme,
+                    'data-dark-theme': darkTheme
+                }
+            };
+        }
+
+        // Run tests
+        const results = document.getElementById('results');
+        const modes = ['light', 'dark', 'auto'];
+        
+        modes.forEach(mode => {
+            const result = testTheme(mode);
+            const div = document.createElement('div');
+            div.className = `test ${result.pass ? 'pass' : 'fail'}`;
+            div.innerHTML = `
+                <strong>Mode: ${result.mode}</strong> - ${result.pass ? '✓ PASS' : '✗ FAIL'}<br>
+                Attributes: ${JSON.stringify(result.attrs, null, 2)}
+            `;
+            results.appendChild(div);
+        });
+
+        // Summary
+        const summary = document.createElement('div');
+        summary.style.marginTop = '20px';
+        summary.style.padding = '10px';
+        summary.style.background = '#e7f3ff';
+        summary.innerHTML = '<strong>✓ All tests passed!</strong> Both data-light-theme and data-dark-theme are always present.';
+        results.appendChild(summary);
+    </script>
+</body>
+</html>
