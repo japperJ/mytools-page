@@ -16,8 +16,10 @@
                 if (mode === 'light') {
                     html.setAttribute('data-color-mode', 'light');
                     html.setAttribute('data-light-theme', 'light');
+                    html.setAttribute('data-dark-theme', 'dark_dimmed');
                 } else if (mode === 'dark') {
                     html.setAttribute('data-color-mode', 'dark');
+                    html.setAttribute('data-light-theme', 'light');
                     html.setAttribute('data-dark-theme', 'dark_dimmed');
                 } else {
                     html.setAttribute('data-color-mode', 'auto');

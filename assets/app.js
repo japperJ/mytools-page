@@ -45,13 +45,13 @@ function applyTheme(mode) {
     case 'light':
       html.setAttribute('data-color-mode', 'light');
       html.setAttribute('data-light-theme', 'light');
-      html.removeAttribute('data-dark-theme');
+      html.setAttribute('data-dark-theme', 'dark_dimmed');
       break;
     
     case 'dark':
       html.setAttribute('data-color-mode', 'dark');
+      html.setAttribute('data-light-theme', 'light');
       html.setAttribute('data-dark-theme', 'dark_dimmed');
-      html.removeAttribute('data-light-theme');
       break;
     
     case 'auto':
