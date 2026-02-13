@@ -4,9 +4,9 @@
 const dashboardData = {
   repos: [
     {
-      title: "mytools page",
-      description: "A static dashboard showcasing my GitHub repositories and favorite development tools, built with Primer CSS for a clean, GitHub-like interface.",
-      href: "https://github.com/yourusername/mytools-page"
+      title: "CRM---KUBE",
+      description: "OhMy CRM isolates data between tenants (organizations) across.",
+      href: "https://github.com/japperJ/CRM---KUBE"
     },
     {
       title: "JP Multi-Agent Development System",
