@@ -19,9 +19,9 @@ const dashboardData = {
       href: "https://github.com/japperJ/copilot-cv-analyzer"
     },
     {
-      title: "cli-tool-suite",
-      description: "Command-line tools for developers, featuring file processing, code generation, and project scaffolding capabilities.",
-      href: "https://github.com/yourusername/cli-tool-suite"
+      title: "OhMy CRM Multi-Tenant Platform",
+      description: "CRM with Kubernetes orchestration, PostgreSQL Row-Level Security,and enterprise-grade observability.",
+      href: "https://japperj.github.io/crm/"
     }
   ],
   tools: [
