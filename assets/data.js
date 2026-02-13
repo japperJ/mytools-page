@@ -14,9 +14,9 @@ const dashboardData = {
       href: "https://gist.github.com/japperJ/cdeaa98b5d7dd612d525d73bdc456e28"
     },
     {
-      title: "data-viz-library",
-      description: "Interactive data visualization components built with D3.js. Provides reusable charts and graphs with responsive design.",
-      href: "https://github.com/yourusername/data-viz-library"
+      title: "copilot-cv-analyzer",
+      description: "CV Analyzer - AI-Powered Resume Improvement Tool.",
+      href: "https://github.com/japperJ/copilot-cv-analyzer"
     },
     {
       title: "cli-tool-suite",
