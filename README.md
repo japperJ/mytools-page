@@ -1,3 +1,6 @@
+## This is a very simpel web dashboard, the purpes of it was to test my agent flow https://gist.github.com/japperJ/cdeaa98b5d7dd612d525d73bdc456e28
+## and try to trim the agent to behave like i would like them to
+
 # MyTools Dashboard
 
 A lightweight static dashboard for organizing tools and resources using GitHub Primer design system.
