@@ -1,5 +1,6 @@
 ## This is a very simpel web dashboard, the purpes of it was to test my agent flow https://gist.github.com/japperJ/cdeaa98b5d7dd612d525d73bdc456e28
 ## and try to trim the agent to behave like i would like them to
+look in the folders to see what the agent flow actually make of md files, its a lot but i use it to learn what is it the agents are doing, so the agent are not the quick agents, writes a lot beside the kode  
 
 # MyTools Dashboard
 
