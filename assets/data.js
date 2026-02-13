@@ -10,8 +10,8 @@ const dashboardData = {
     },
     {
       title: "awesome-project",
-      description: "A collection of useful utilities and helpers for modern web development. Includes TypeScript support and comprehensive documentation.",
-      href: "https://github.com/yourusername/awesome-project"
+      description: "A comprehensive, production-ready agent workflow for VS Code and VS Code Insiders that orchestrates seven specialized agents through the complete software development lifecycle.",
+      href: "https://gist.github.com/japperJ/cdeaa98b5d7dd612d525d73bdc456e28"
     },
     {
       title: "data-viz-library",
