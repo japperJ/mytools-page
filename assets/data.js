@@ -9,7 +9,7 @@ const dashboardData = {
       href: "https://github.com/yourusername/mytools-page"
     },
     {
-      title: "awesome-project",
+      title: "JP Multi-Agent Development System",
       description: "A comprehensive, production-ready agent workflow for VS Code and VS Code Insiders that orchestrates seven specialized agents through the complete software development lifecycle.",
       href: "https://gist.github.com/japperJ/cdeaa98b5d7dd612d525d73bdc456e28"
     },
